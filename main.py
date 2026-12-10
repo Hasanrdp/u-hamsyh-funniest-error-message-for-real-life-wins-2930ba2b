@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
-"""Funniest error message for real life -- u-hamsyh-funniest-error-message-for-real-life-wins-2930ba2b.
+"""Funniest error message for real life.
 
-Writes one single-sentence error message, 98 characters, to entry.txt in
-the output directory the harness provides (MAKEFUN_OUTPUT_DIR, else
-/output). The line is a deadpan printer error: the code names the jam, the
-triple "out of" escalates, and the punchline lands on the last word.
-
-Deterministic: the program writes the same 98 bytes on every run and
-checks them against a pinned SHA-256 and byte count before it reports
-success, so a changed output can never slip through silently. Pure
-standard library, no network, no randomness, no input read.
+Writes one single-sentence printer error to /output/entry.txt.
+Deterministic: the same 98 bytes on every run, checked against a
+pinned SHA-256 and byte count before anything is written.
+Pure standard library, no network, no randomness, no input read.
 """
 
 import hashlib
@@ -32,6 +27,8 @@ def check_gate(text):
         raise SystemExit("message is %d characters, the gate allows 1 to 180" % len(text))
     if text.strip() == "":
         raise SystemExit("message must not be only white space")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("message must be a single line")
     words = text.split()
     if len(words) > 25:
         raise SystemExit("message is %d words, the brief allows at most 25" % len(words))
